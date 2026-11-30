@@ -26,6 +26,7 @@ app.use(cors({
     if (
       configuredOrigins.includes(origin) ||
       configuredOrigins.includes('*') ||
+      origin.endsWith('.vercel.app') ||
       process.env.NODE_ENV !== 'production'
     ) {
       return callback(null, true);
